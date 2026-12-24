@@ -268,9 +268,9 @@ class FloatingMediaService : Service() {
     private fun createOverlay() {
         val settings = AppState.settings.value
         val (screenW, screenH) = screenBounds()
-        val minHeightPx = FloatingOverlayView.computeMinHeightPx(this, settings)
         val widthPx = dpToPx(settings.widthDp).coerceIn(dpToPx(OverlayPrefs.MIN_WIDTH_DP), screenW)
-        val heightPx = dpToPx(settings.heightDp).coerceIn(minHeightPx, screenH.coerceAtLeast(minHeightPx))
+        val minHeightPx = FloatingOverlayView.computeMinHeightPx(this, settings).coerceAtMost(screenH)
+        val heightPx = dpToPx(settings.heightDp).coerceIn(minHeightPx, screenH)
 
         val defaultX = ((screenW - widthPx) / 2).coerceAtLeast(0)
         val defaultY = dpToPx(120).coerceIn(0, (screenH - heightPx).coerceAtLeast(0))
@@ -393,7 +393,7 @@ class FloatingMediaService : Service() {
         val (screenW, screenH) = screenBounds()
         val minW = dpToPx(OverlayPrefs.MIN_WIDTH_DP)
         val maxW = minOf(dpToPx(OverlayPrefs.MAX_WIDTH_DP), screenW).coerceAtLeast(minW)
-        val minH = view.minRequiredHeightPx()
+        val minH = view.minRequiredHeightPx().coerceAtMost(screenH)
         val maxH = minOf(dpToPx(OverlayPrefs.MAX_HEIGHT_DP), screenH).coerceAtLeast(minH)
 
         val targetW = (resizeAnchorW + totalDx).coerceIn(minW, maxW)
@@ -415,10 +415,8 @@ class FloatingMediaService : Service() {
     private fun persistCurrentSizeAndPosition() {
         val lp = layoutParams ?: return
         val density = resources.displayMetrics.density
-        val minHDp = overlayView?.let { ceil(it.minRequiredHeightPx() / density).toInt() }
-            ?: OverlayPrefs.MIN_HEIGHT_DP
         val wDp = (lp.width / density).roundToInt().coerceIn(OverlayPrefs.MIN_WIDTH_DP, OverlayPrefs.MAX_WIDTH_DP)
-        val hDp = (lp.height / density).roundToInt().coerceIn(minHDp, maxOf(OverlayPrefs.MAX_HEIGHT_DP, minHDp))
+        val hDp = (lp.height / density).roundToInt().coerceIn(OverlayPrefs.MIN_HEIGHT_DP, OverlayPrefs.MAX_HEIGHT_DP)
         OverlayPrefs.update(this) {
             it.copy(widthDp = wDp, heightDp = hDp, posX = lp.x, posY = lp.y)
         }
@@ -447,9 +445,9 @@ class FloatingMediaService : Service() {
         view.applySettings(settings, isClickThrough)
 
         val (screenW, screenH) = screenBounds()
-        val minH = view.minRequiredHeightPx()
         val targetW = dpToPx(settings.widthDp).coerceIn(dpToPx(OverlayPrefs.MIN_WIDTH_DP), screenW)
-        val targetH = dpToPx(settings.heightDp).coerceIn(minH, screenH.coerceAtLeast(minH))
+        val minH = view.minRequiredHeightPx().coerceAtMost(screenH)
+        val targetH = dpToPx(settings.heightDp).coerceIn(minH, screenH)
         var layoutChanged = false
         if (lp.width != targetW) {
             lp.width = targetW

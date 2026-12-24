@@ -56,7 +56,7 @@ data class OverlaySettings(
     val timeSizeSp: Int = 10,       // 6..26
     val seekSizeDp: Int = 12,       // 4..32
     val widthDp: Int = 276,         // 50..460
-    val heightDp: Int = 112,        // 25..280
+    val heightDp: Int = 112,        // 0..280 (rendered overlay cannot shrink below visible elements)
     val cornerRadiusDp: Int = 6,    // 0..32
     val rowSpacingDp: Int = 4,      // 0..8 even vertical spacing between visible rows
     val posX: Int = Int.MIN_VALUE,  // px; MIN_VALUE = default position
@@ -339,7 +339,7 @@ object OverlayPrefs {
     const val MAX_SEEK_DP = 32
     const val MIN_WIDTH_DP = 50
     const val MAX_WIDTH_DP = 460
-    const val MIN_HEIGHT_DP = 25
+    const val MIN_HEIGHT_DP = 0
     const val MAX_HEIGHT_DP = 280
     const val MIN_CORNER_DP = 0
     const val MAX_CORNER_DP = 32

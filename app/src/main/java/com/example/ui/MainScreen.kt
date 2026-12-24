@@ -118,30 +118,10 @@ fun MainScreen(
     onApplyPreset: (OverlayPreset) -> Unit,
     onDeletePreset: (OverlayPreset) -> Unit,
 ) {
-    val context = LocalContext.current
     val scrollState = rememberScrollState()
     var previewTickMs by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
     var showSaveDialog by remember { mutableStateOf(false) }
     var presetNameInput by remember { mutableStateOf("") }
-    val minHeightDp = remember(
-        context,
-        settings.titleSizeSp,
-        settings.artistSizeSp,
-        settings.controlSizeDp,
-        settings.timeSizeSp,
-        settings.seekSizeDp,
-        settings.titleLines,
-        settings.showTitle,
-        settings.showArtist,
-        settings.showControls,
-        settings.showTime,
-        settings.showSeekBar,
-        settings.elementOrder,
-        settings.rowSpacingDp,
-    ) {
-        FloatingOverlayView.computeMinHeightDp(context, settings)
-    }
-    val effectiveHeightDp = settings.heightDp.coerceAtLeast(minHeightDp)
 
     LaunchedEffect(media.isPlaying) {
         while (media.isPlaying) {
@@ -150,6 +130,26 @@ fun MainScreen(
         }
         previewTickMs = SystemClock.elapsedRealtime()
     }
+
+    val context = LocalContext.current
+    val minHeightDp = remember(
+        context,
+        settings.titleSizeSp,
+        settings.timeSizeSp,
+        settings.controlSizeDp,
+        settings.seekSizeDp,
+        settings.titleLines,
+        settings.elementOrder,
+        settings.showTitle,
+        settings.showArtist,
+        settings.showControls,
+        settings.showTime,
+        settings.showSeekBar,
+        settings.rowSpacingDp,
+    ) {
+        FloatingOverlayView.computeMinHeightDp(context, settings)
+    }
+    val effectiveHeightDp = maxOf(settings.heightDp, minHeightDp)
 
     val statusText = when {
         !runtime.isRunning -> "OFF"
@@ -237,7 +237,10 @@ fun MainScreen(
                     CheckerboardBackdrop(modifier = Modifier.fillMaxSize())
                     val maxPreviewW = (maxWidth - 12.dp).coerceAtLeast(1.dp)
                     val targetW = settings.widthDp.dp.coerceIn(OverlayPrefs.MIN_WIDTH_DP.dp, maxPreviewW)
-                    val targetH = effectiveHeightDp.dp.coerceAtLeast(minHeightDp.dp)
+                    val targetH = effectiveHeightDp.dp.coerceIn(
+                        0.dp,
+                        maxOf(OverlayPrefs.MAX_HEIGHT_DP, minHeightDp).dp,
+                    )
                     val previewMedia = remember(media) {
                         if (media.hasActiveSession) {
                             media
@@ -386,14 +389,15 @@ fun MainScreen(
                 )
                 CompactSliderRow(
                     label = stringResource(R.string.label_height),
-                    valueText = if (effectiveHeightDp <= minHeightDp) "${effectiveHeightDp}dp (min)" else "${effectiveHeightDp}dp",
-                    value = effectiveHeightDp.toFloat(),
-                    valueRange = minHeightDp.toFloat()..maxOf(OverlayPrefs.MAX_HEIGHT_DP, minHeightDp + 1).toFloat(),
-                    testTag = "slider_height",
-                    onValueChange = { v ->
-                        val clamped = v.toInt().coerceAtLeast(minHeightDp)
-                        onUpdateSettings { it.copy(heightDp = clamped) }
+                    valueText = if (settings.heightDp < minHeightDp) {
+                        "${settings.heightDp}dp (min ${minHeightDp}dp)"
+                    } else {
+                        "${settings.heightDp}dp"
                     },
+                    value = settings.heightDp.toFloat(),
+                    valueRange = OverlayPrefs.MIN_HEIGHT_DP.toFloat()..OverlayPrefs.MAX_HEIGHT_DP.toFloat(),
+                    testTag = "slider_height",
+                    onValueChange = { v -> onUpdateSettings { it.copy(heightDp = v.toInt()) } },
                 )
                 CompactSliderRow(
                     label = stringResource(R.string.label_roundness),

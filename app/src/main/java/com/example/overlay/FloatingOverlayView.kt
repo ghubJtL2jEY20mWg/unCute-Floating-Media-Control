@@ -621,12 +621,10 @@ class FloatingOverlayView(
             }
         }
 
-        // Compute exact minimum required height from visible inner elements (no clipping allowed)
+        val wDp = settings.widthDp
         val minHeightPx = computeMinHeightPx(context, settings)
         lastMinHeightPx = minHeightPx
-
-        val wDp = settings.widthDp
-        val effectiveHeightPx = maxOf(settings.heightDp * density, minHeightPx.toFloat())
+        val effectiveHeightPx = (settings.heightDp * density).coerceAtLeast(minHeightPx.toFloat())
         val maxCornerPx = minOf(wDp * density, effectiveHeightPx) * 0.5f
         bgDrawable.cornerRadius = (settings.cornerRadiusDp * density).coerceIn(0f, maxCornerPx)
 
@@ -638,23 +636,23 @@ class FloatingOverlayView(
         }
         contentColumn.setPadding(padH, padV, padH, padV)
 
-        // Keep bottom-right corner grip compact so it doesn't crowd the seek bar or right-most button
+        // Keep bottom-right corner grip compact and hide cleanly if overlay shrinks to 0
         val minDimPx = minOf(wDp * density, effectiveHeightPx)
-        val targetGripPx = (12f * density).coerceAtMost(minDimPx * 0.30f).toInt().coerceAtLeast(7)
+        val targetGripPx = (12f * density).coerceAtMost(minDimPx * 0.30f).toInt().coerceAtLeast(0)
         val gripLp = resizeHandle.layoutParams as LayoutParams
         if (gripLp.width != targetGripPx || gripLp.height != targetGripPx) {
             gripLp.width = targetGripPx
             gripLp.height = targetGripPx
             resizeHandle.layoutParams = gripLp
         }
-        resizeHandle.visibility = if (!isPreview && !isFixedFlag && !settings.lockResize && !isClickThrough) {
+        resizeHandle.visibility = if (targetGripPx > 0 && !isPreview && !isFixedFlag && !settings.lockResize && !isClickThrough) {
             View.VISIBLE
         } else {
             View.GONE
         }
 
         // Keep upper-left UI dot & upper-right fixed dot sleek (~4.6dp visual)
-        val targetDotPx = (10f * density).coerceAtMost(minDimPx * 0.40f).toInt().coerceAtLeast(6)
+        val targetDotPx = (10f * density).coerceAtMost(minDimPx * 0.40f).toInt().coerceAtLeast(0)
         val leftDotLp = openUiDot.layoutParams as LayoutParams
         if (leftDotLp.width != targetDotPx || leftDotLp.height != targetDotPx) {
             leftDotLp.width = targetDotPx
@@ -667,8 +665,8 @@ class FloatingOverlayView(
             rightDotLp.height = targetDotPx
             fixedDot.layoutParams = rightDotLp
         }
-        openUiDot.visibility = View.VISIBLE
-        fixedDot.visibility = View.VISIBLE
+        openUiDot.visibility = if (targetDotPx > 0) View.VISIBLE else View.GONE
+        fixedDot.visibility = if (targetDotPx > 0) View.VISIBLE else View.GONE
 
         alpha = 1f
         invalidate()
