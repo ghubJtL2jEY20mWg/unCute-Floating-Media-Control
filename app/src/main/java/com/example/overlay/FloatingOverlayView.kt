@@ -100,7 +100,7 @@ class FloatingOverlayView(
                 visibleCount++
             }
             val gapsPx = (visibleCount - 1).coerceAtLeast(0) * rowSpacingPx
-            val padV = rowSpacingPx / 2
+            val padV = maxOf((2f * density).toInt().coerceAtLeast(1), rowSpacingPx / 2)
             val hardMinPx = (OverlayPrefs.MIN_HEIGHT_DP * density).toInt()
             return (rawHeightPx + gapsPx + padV * 2).coerceAtLeast(hardMinPx)
         }
@@ -630,7 +630,7 @@ class FloatingOverlayView(
         val maxCornerPx = minOf(wDp * density, effectiveHeightPx) * 0.5f
         bgDrawable.cornerRadius = (settings.cornerRadiusDp * density).coerceIn(0f, maxCornerPx)
 
-        val padV = rowSpacingPx / 2
+        val padV = maxOf((2f * density).toInt().coerceAtLeast(1), rowSpacingPx / 2)
         val padH = when {
             wDp < 80 -> (2f * density).toInt()
             wDp < 130 -> (3f * density).toInt()

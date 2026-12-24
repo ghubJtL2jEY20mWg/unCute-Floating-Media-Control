@@ -466,15 +466,13 @@ class OutlinedSeekBar(
 
     private fun thumbMetricsForHeight(h: Float): Triple<Float, Float, Float> {
         val density = resources.displayMetrics.density
-        val scale = (h / (16f * density)).coerceIn(0.28f, 1.50f)
-        val ringWhite = (2.0f * density * scale).coerceAtLeast(1.0f)
-        val ringOutline = (1.6f * density * scale).coerceAtLeast(0.9f)
+        val scale = (h / (16f * density)).coerceIn(0.28f, 3.0f)
+        val ringWhite = (1.8f * density * scale).coerceIn(1.0f, 5.0f * density)
+        val ringOutline = (1.1f * density * scale).coerceIn(0.8f, 3.0f * density)
         val ringHalfStroke = ringWhite * 0.5f + ringOutline
         val usableHalfH = (h * 0.5f - ringHalfStroke).coerceAtLeast(0.8f)
-        // Match the 0.42f (8% outer inset) proportion of control icons when resting; allow subtle pop while scrubbing without clipping.
-        val maxRadius = usableHalfH * (if (isScrubbing) 0.94f else 0.84f)
-        val desiredRadius = (if (isScrubbing) 5.6f else 4.5f) * density * scale
-        val thumbRadius = desiredRadius.coerceAtMost(maxRadius).coerceAtLeast(0.8f)
+        // Fill row height cleanly without clipping the outer black outline (subtle pop while scrubbing).
+        val thumbRadius = (usableHalfH * (if (isScrubbing) 0.97f else 0.90f)).coerceAtLeast(0.8f)
         return Triple(thumbRadius, ringWhite, ringOutline)
     }
 

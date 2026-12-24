@@ -388,7 +388,7 @@ fun MainScreen(
                     label = stringResource(R.string.label_height),
                     valueText = if (effectiveHeightDp <= minHeightDp) "${effectiveHeightDp}dp (min)" else "${effectiveHeightDp}dp",
                     value = effectiveHeightDp.toFloat(),
-                    valueRange = OverlayPrefs.MIN_HEIGHT_DP.toFloat()..maxOf(OverlayPrefs.MAX_HEIGHT_DP, minHeightDp).toFloat(),
+                    valueRange = minHeightDp.toFloat()..maxOf(OverlayPrefs.MAX_HEIGHT_DP, minHeightDp + 1).toFloat(),
                     testTag = "slider_height",
                     onValueChange = { v ->
                         val clamped = v.toInt().coerceAtLeast(minHeightDp)
