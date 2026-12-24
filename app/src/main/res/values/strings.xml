@@ -1,0 +1,105 @@
+<resources>
+    <string name="app_name">unCute Floating Media Control</string>
+    <string name="app_short_title">unCute Media</string>
+    <string name="notification_listener_label">unCute Media Control Listener</string>
+
+    <string name="notif_channel_name">Floating Media Control</string>
+    <string name="notif_channel_desc">Controls overlay visibility, click-through, and exit</string>
+    <string name="notif_action_click_through">Click through</string>
+    <string name="notif_action_touchable">Touch ON</string>
+    <string name="notif_action_hide">Hide</string>
+    <string name="notif_action_show">Show</string>
+    <string name="notif_action_exit">Exit</string>
+    <string name="notif_status_hidden">Hidden</string>
+    <string name="notif_status_click_through">Click-through</string>
+    <string name="notif_no_media">No active media</string>
+
+    <string name="section_permissions">PERMISSIONS</string>
+    <string name="perm_overlay">Display over apps</string>
+    <string name="perm_notification_access">Notification access</string>
+    <string name="perm_post_notifications">Notifications</string>
+    <string name="status_granted">ON</string>
+    <string name="status_missing">OFF</string>
+
+    <string name="section_overlay">OVERLAY</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_hide">Hide</string>
+    <string name="btn_show">Show</string>
+    <string name="btn_click_through">Click-thru</string>
+    <string name="btn_exit">Exit</string>
+    <string name="btn_reset_pos">Reset pos</string>
+
+    <string name="section_appearance">APPEARANCE</string>
+    <string name="label_opacity">BG opacity</string>
+    <string name="label_content_opacity">Text &amp; icon opacity</string>
+    <string name="label_font_size">Font size</string>
+    <string name="label_width">Width</string>
+    <string name="label_height">Height</string>
+    <string name="label_roundness">Roundness</string>
+    <string name="label_row_spacing">Vertical spacing</string>
+    <string name="label_auto_start">Start overlay only on launch (no UI)</string>
+    <string name="label_lock_size">Lock resize handle</string>
+    <string name="section_elements">ELEMENTS (ORDER · SHOW · SIZE)</string>
+    <string name="label_title_lines">Title / Artist lines</string>
+    <string name="option_1_line">1 line</string>
+    <string name="option_2_lines">2 lines</string>
+    <string name="label_show_elements">Show</string>
+    <string name="toggle_title">Title</string>
+    <string name="toggle_artist">Artist</string>
+    <string name="toggle_control">Control</string>
+    <string name="toggle_time">Time</string>
+    <string name="toggle_seek">Seek</string>
+    <string name="label_fixed_mode">Fix overlay</string>
+    <string name="cd_move_up">Move up</string>
+    <string name="cd_move_down">Move down</string>
+    <string name="cd_fixed_dot">Toggle fixed position</string>
+    <string name="cd_open_ui_dot">Open settings</string>
+
+    <string name="section_presets">PRESETS</string>
+    <string name="btn_save_preset">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="preset_empty">No saved presets</string>
+    <string name="preset_name_hint">Preset name</string>
+    <string name="preset_dialog_title">Save preset</string>
+    <string name="cd_delete_preset">Delete preset</string>
+
+    <string name="section_preview">LIVE PREVIEW</string>
+    <string name="section_media_source">MEDIA SOURCE</string>
+    <string name="media_source_auto">Auto</string>
+    <string name="media_source_empty">No active media sessions</string>
+    <string name="media_source_no_access">Allow Notification access to choose media</string>
+    <string name="media_source_no_track">No track info</string>
+    <string name="media_source_playing">Playing</string>
+    <string name="media_source_paused">Paused</string>
+    <string name="section_now_playing">ACTIVE MEDIA</string>
+    <string name="hint_drag_resize">Drag body to move · Drag corner to resize</string>
+
+    <string name="toast_started">Overlay ON</string>
+    <string name="toast_stopped">Overlay OFF</string>
+    <string name="toast_hidden">Hidden</string>
+    <string name="toast_shown">Visible</string>
+    <string name="toast_click_through_on">Click-through ON</string>
+    <string name="toast_click_through_off">Click-through OFF</string>
+    <string name="toast_reset_pos">Position reset</string>
+    <string name="toast_grant_overlay">Allow overlay first</string>
+    <string name="toast_preset_saved">Saved</string>
+    <string name="toast_preset_applied">Applied</string>
+    <string name="toast_preset_deleted">Deleted</string>
+    <string name="toast_media_auto">Auto select</string>
+
+    <string name="cd_rewind_10">Rewind 10 seconds</string>
+    <string name="cd_previous">Previous track</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="cd_next">Next track</string>
+    <string name="cd_forward_10">Forward 10 seconds</string>
+    <string name="cd_resize_handle">Resize overlay</string>
+    <string name="cd_overlay_icon">unCute Media</string>
+    <string name="cd_check">Granted</string>
+    <string name="cd_warning">Needed</string>
+    <string name="cd_power">Start or stop overlay</string>
+    <string name="cd_eye">Toggle visibility</string>
+    <string name="cd_touch">Toggle click-through</string>
+    <string name="cd_exit">Exit app</string>
+    <string name="cd_reset">Reset position</string>
+</resources>

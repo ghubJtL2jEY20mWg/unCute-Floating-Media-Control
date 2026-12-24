@@ -1,0 +1,6 @@
+{
+  "name": "unCute Floating Media Control",
+  "description": "Compact black floating media overlay with Roboto Condensed outlined text, line icons, adjustable opacity, size, position, click-through, and notification controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
